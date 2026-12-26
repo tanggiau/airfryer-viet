@@ -1,18 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { Flame, Menu, Search, X } from "lucide-react";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Trang chủ" },
-  { href: "/noi-chien-khong-dau", label: "Nồi chiên không dầu" },
-  { href: "/so-sanh", label: "So sánh sản phẩm" },
-  { href: "/blog?category=review-san-pham", label: "Đánh giá" },
-  { href: "/blog?category=cong-thuc-nau-an", label: "Công thức" },
-  { href: "/blog?category=kinh-nghiem-chon-noi", label: "Kinh nghiệm" },
+  { href: "/", label: "Trang chủ", cat: "" },
+  { href: "/noi-chien-khong-dau", label: "Nồi chiên không dầu", cat: "" },
+  { href: "/so-sanh", label: "So sánh sản phẩm", cat: "" },
+  { href: "/blog?category=review-san-pham", label: "Đánh giá", cat: "review-san-pham" },
+  { href: "/blog?category=cong-thuc-nau-an", label: "Công thức", cat: "cong-thuc-nau-an" },
+  { href: "/blog?category=kinh-nghiem-chon-noi", label: "Kinh nghiệm", cat: "kinh-nghiem-chon-noi" },
 ];
+
+function DesktopNav({ pathname }: { pathname: string | null }) {
+  const searchParams = useSearchParams();
+  const activeCat = searchParams.get("category") || "";
+  return (
+    <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 lg:flex">
+      {NAV_ITEMS.map((item) => {
+        const active = item.cat
+          ? pathname === "/blog" && activeCat === item.cat
+          : item.href === "/"
+            ? pathname === "/"
+            : Boolean(pathname?.startsWith(item.href));
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            prefetch={true}
+            className={`rounded-xl px-3 py-2 text-sm font-semibold transition ${
+              active
+                ? "bg-[#FFF7ED] text-[#EA580C]"
+                : "text-stone-700 hover:bg-stone-100 hover:text-[#202124]"
+            }`}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -42,25 +72,23 @@ export function SiteHeader() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 lg:flex">
-          {NAV_ITEMS.map((item) => {
-            const active = item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href.split("?")[0]);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                prefetch={true}
-                className={`rounded-xl px-3 py-2 text-sm font-semibold transition ${
-                  active
-                    ? "bg-[#FFF7ED] text-[#EA580C]"
-                    : "text-stone-700 hover:bg-stone-100 hover:text-[#202124]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <Suspense
+          fallback={
+            <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 lg:flex">
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-xl px-3 py-2 text-sm font-semibold text-stone-700"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          }
+        >
+          <DesktopNav pathname={pathname} />
+        </Suspense>
 
         {/* Search Box using native <search> */}
         <div className="hidden items-center gap-3 md:flex">

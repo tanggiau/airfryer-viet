@@ -5,11 +5,42 @@ import { ArticleDTO, fetchServerJson } from "@/lib/api";
 import { articleTypeLabel, formatDateTimeVN } from "@/lib/format";
 import { ProductCard } from "@/components/ProductCard";
 
+function renderInlineBold(text: string) {
+  const parts = text.split(/(\*\*.*?\*\*)/g);
+  return parts.map((part, idx) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={idx} className="font-bold text-[#202124]">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 function renderSimpleMarkdown(md: string) {
   const blocks = md.split(/\n\n+/);
   return blocks.map((block, i) => {
     const trimmed = block.trim();
     if (!trimmed) return null;
+    const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      return (
+        <figure key={i} className="my-6 overflow-hidden rounded-2xl border border-stone-200 bg-[#FAFAF8]">
+          <img
+            src={imgMatch[2]}
+            alt={imgMatch[1] || "Hình minh họa AirFryer Việt"}
+            loading="lazy"
+            className="aspect-[16/9] w-full object-cover"
+          />
+          {imgMatch[1] && (
+            <figcaption className="px-4 py-2.5 text-center text-xs font-medium text-stone-500">
+              {imgMatch[1]}
+            </figcaption>
+          )}
+        </figure>
+      );
+    }
     if (trimmed.startsWith("## ")) {
       return (
         <h2 key={i} className="mt-8 mb-3 text-xl font-extrabold text-[#202124]">
@@ -26,12 +57,19 @@ function renderSimpleMarkdown(md: string) {
     }
     if (trimmed.startsWith("- ") || trimmed.startsWith("1. ")) {
       const lines = trimmed.split("\n");
+      const isOrdered = trimmed.startsWith("1. ");
+      const ListTag = isOrdered ? "ol" : "ul";
       return (
-        <ul key={i} className="my-3 list-disc space-y-1.5 pl-5 text-stone-700">
+        <ListTag
+          key={i}
+          className={`my-3 space-y-2 pl-5 text-stone-700 ${isOrdered ? "list-decimal" : "list-disc"}`}
+        >
           {lines.map((ln, li) => (
-            <li key={li}>{ln.replace(/^(-|\d+\.)\s+/, "").replace(/\*\*(.*?)\*\*/g, "$1")}</li>
+            <li key={li} className="leading-relaxed">
+              {renderInlineBold(ln.replace(/^(-|\d+\.)\s+/, ""))}
+            </li>
           ))}
-        </ul>
+        </ListTag>
       );
     }
     if (trimmed.startsWith("|")) {
@@ -46,20 +84,20 @@ function renderSimpleMarkdown(md: string) {
         );
       if (rows.length >= 2) {
         return (
-          <div key={i} className="my-4 overflow-x-auto rounded-xl border border-stone-200">
+          <div key={i} className="my-5 overflow-x-auto rounded-xl border border-stone-200">
             <table className="w-full text-left text-sm">
-              <thead className="bg-stone-100 font-bold">
+              <thead className="bg-stone-100 font-bold text-[#202124]">
                 <tr>
                   {rows[0].map((h, hi) => (
-                    <th key={hi} className="p-3">{h}</th>
+                    <th key={hi} className="p-3">{renderInlineBold(h)}</th>
                   ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-200">
                 {rows.slice(1).map((r, ri) => (
-                  <tr key={ri}>
+                  <tr key={ri} className="hover:bg-stone-50/70">
                     {r.map((c, ci) => (
-                      <td key={ci} className="p-3">{c}</td>
+                      <td key={ci} className="p-3 text-stone-700">{renderInlineBold(c)}</td>
                     ))}
                   </tr>
                 ))}
@@ -71,7 +109,7 @@ function renderSimpleMarkdown(md: string) {
     }
     return (
       <p key={i} className="my-3 leading-relaxed text-stone-700">
-        {trimmed.replace(/\*\*(.*?)\*\*/g, "$1")}
+        {renderInlineBold(trimmed)}
       </p>
     );
   });
