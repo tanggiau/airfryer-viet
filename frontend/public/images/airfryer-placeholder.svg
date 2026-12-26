@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" fill="none">
+  <rect width="480" height="480" rx="28" fill="#F4F4F1"/>
+  <ellipse cx="240" cy="404" rx="115" ry="15" fill="#202124" fill-opacity="0.12"/>
+  <path d="M154 118C154 91.4903 175.49 70 202 70H278C304.51 70 326 91.4903 326 118L340 356C341.5 381 321.5 402 296.5 402H183.5C158.5 402 138.5 381 140 356L154 118Z" fill="#202124"/>
+  <rect x="182" y="106" width="116" height="64" rx="14" fill="#111214" stroke="#3F3F46" stroke-width="2"/>
+  <text x="240" y="142" text-anchor="middle" fill="#F97316" font-family="system-ui, sans-serif" font-size="22" font-weight="800">195°C</text>
+  <text x="240" y="159" text-anchor="middle" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="9" font-weight="600">AIRFRYER VIỆT</text>
+  <rect x="147" y="204" width="186" height="5" rx="2.5" fill="#F97316"/>
+  <rect x="176" y="236" width="128" height="84" rx="16" fill="#18181B" stroke="#52525B" stroke-width="2"/>
+  <rect x="184" y="244" width="112" height="68" rx="11" fill="#F97316" fill-opacity="0.25"/>
+  <rect x="224" y="192" width="32" height="90" rx="12" fill="#27272A" stroke="#71717A" stroke-width="2"/>
+  <rect x="233" y="204" width="14" height="66" rx="7" fill="#E4E4E7"/>
+</svg>

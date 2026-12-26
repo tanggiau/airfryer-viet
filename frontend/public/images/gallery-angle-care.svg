@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" fill="none">
+  <rect width="600" height="600" rx="28" fill="#ECFDF3"/>
+  <rect x="110" y="120" width="380" height="320" rx="28" fill="#FFFFFF" stroke="#65A66F" stroke-width="3"/>
+  <text x="300" y="185" text-anchor="middle" fill="#142421" font-family="system-ui, sans-serif" font-size="22" font-weight="800">LƯU Ý SỬ DỤNG BỀN LÂU</text>
+  <text x="155" y="245" fill="#202124" font-family="system-ui, sans-serif" font-size="17" font-weight="600">✓ Chừa khoảng thoáng tản nhiệt sau máy 10-15cm</text>
+  <text x="155" y="295" fill="#202124" font-family="system-ui, sans-serif" font-size="17" font-weight="600">✓ Vệ sinh bằng bọt biển mềm &amp; nước ấm</text>
+  <text x="155" y="345" fill="#202124" font-family="system-ui, sans-serif" font-size="17" font-weight="600">✓ Không dùng cọ kim loại chà xước lòng chống dính</text>
+  <text x="300" y="515" text-anchor="middle" fill="#2F6B39" font-family="system-ui, sans-serif" font-size="18" font-weight="800">AIRFRYER VIỆT — HƯỚNG DẪN BẢO QUẢN</text>
+</svg>

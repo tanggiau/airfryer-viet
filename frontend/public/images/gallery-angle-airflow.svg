@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" fill="none">
+  <rect width="600" height="600" rx="28" fill="#FFF7ED"/>
+  <circle cx="300" cy="300" r="195" fill="#FFEDD5" stroke="#F97316" stroke-width="3" stroke-dasharray="10 8"/>
+  <circle cx="300" cy="300" r="145" fill="#202124"/>
+  <path d="M220 285C240 235 360 235 380 285" stroke="#F97316" stroke-width="6" stroke-linecap="round"/>
+  <path d="M225 320C250 365 350 365 375 320" stroke="#FB923C" stroke-width="6" stroke-linecap="round"/>
+  <text x="300" y="308" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="800">360° RAPID AIR</text>
+  <text x="300" y="540" text-anchor="middle" fill="#202124" font-family="system-ui, sans-serif" font-size="20" font-weight="800">LUỒNG KHÍ ĐỐI LƯU TUẦN HOÀN</text>
+</svg>

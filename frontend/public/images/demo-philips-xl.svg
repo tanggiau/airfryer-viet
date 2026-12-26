@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" fill="none">
+  <rect width="480" height="480" rx="24" fill="#F5F5F2"/>
+  <ellipse cx="240" cy="408" rx="118" ry="15" fill="#000" fill-opacity="0.1"/>
+  <path d="M148 134C148 96 178 68 216 68H264C302 68 332 96 332 134L344 352C346 382 322 406 292 406H188C158 406 134 382 136 352L148 134Z" fill="#1C1D20"/>
+  <rect x="184" y="108" width="112" height="62" rx="14" fill="#0D0E10" stroke="#3F3F46" stroke-width="2"/>
+  <text x="240" y="143" text-anchor="middle" fill="#F97316" font-family="system-ui, sans-serif" font-size="22" font-weight="800">200°C</text>
+  <text x="240" y="160" text-anchor="middle" fill="#9CA3AF" font-family="system-ui, sans-serif" font-size="9" font-weight="700">RAPID AIR XL • 6.2L</text>
+  <rect x="142" y="216" width="196" height="4" fill="#D97706"/>
+  <rect x="220" y="204" width="40" height="122" rx="16" fill="#27272A" stroke="#52525B" stroke-width="2"/>
+  <rect x="232" y="218" width="16" height="94" rx="8" fill="#D4D4D8"/>
+</svg>

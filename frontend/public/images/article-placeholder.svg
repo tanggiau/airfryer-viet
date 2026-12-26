@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <rect width="640" height="360" rx="24" fill="#FFF7ED"/>
+  <circle cx="520" cy="80" r="90" fill="#FFEDD5"/>
+  <circle cx="110" cy="290" r="110" fill="#FED7AA" fill-opacity="0.5"/>
+  <rect x="236" y="76" width="168" height="208" rx="34" fill="#202124"/>
+  <rect x="266" y="106" width="108" height="46" rx="10" fill="#111214"/>
+  <text x="320" y="135" text-anchor="middle" fill="#F97316" font-family="system-ui, sans-serif" font-size="18" font-weight="800">AIRFRYER</text>
+  <rect x="236" y="176" width="168" height="5" fill="#F97316"/>
+  <rect x="307" y="166" width="26" height="66" rx="10" fill="#E4E4E7"/>
+</svg>

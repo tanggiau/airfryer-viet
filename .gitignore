@@ -1,0 +1,26 @@
+# Python / Backend
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+backend/storage/media/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+npm-debug.log*
+
+# Local tools & secrets
+tools/
+.env
+.env.local
+backend/.env
+frontend/.env.local
+.DS_Store
+Thumbs.db

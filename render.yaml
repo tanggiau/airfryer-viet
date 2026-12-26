@@ -1,0 +1,34 @@
+databases:
+  - name: airfryer-viet-db
+    plan: free
+    region: singapore
+    databaseName: airfryer_viet
+    user: airfryer
+
+services:
+  - type: web
+    name: airfryer-viet-api
+    runtime: python
+    region: singapore
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: APP_ENV
+        value: production
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: SYNC_RUNNER_MODE
+        value: embedded
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: airfryer-viet-db
+          property: connectionString
+      - key: CORS_ORIGINS
+        value: "*"

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" fill="none">
+  <rect width="480" height="480" rx="24" fill="#F5F5F2"/>
+  <ellipse cx="240" cy="408" rx="112" ry="14" fill="#000" fill-opacity="0.1"/>
+  <rect x="146" y="80" width="188" height="324" rx="34" fill="#1E1F22"/>
+  <!-- Stainless Steel Accent Band -->
+  <rect x="146" y="176" width="188" height="26" fill="#A1A1AA"/>
+  <rect x="176" y="102" width="128" height="54" rx="12" fill="#0C0D0F"/>
+  <text x="240" y="135" text-anchor="middle" fill="#F97316" font-family="system-ui, sans-serif" font-size="16" font-weight="800">2in1 FRY &amp; GRILL</text>
+  <rect x="222" y="196" width="36" height="126" rx="14" fill="#18181B" stroke="#D4D4D8" stroke-width="2"/>
+</svg>

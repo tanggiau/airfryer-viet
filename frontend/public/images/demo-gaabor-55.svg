@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" fill="none">
+  <rect width="480" height="480" rx="24" fill="#F5F5F2"/>
+  <ellipse cx="240" cy="408" rx="112" ry="14" fill="#000" fill-opacity="0.1"/>
+  <path d="M154 122C154 93 177 70 206 70H274C303 70 326 93 326 122L338 356C339 382 318 404 292 404H188C162 404 141 382 142 356L154 122Z" fill="#2A2B2F"/>
+  <!-- 2 Mechanical Dials -->
+  <circle cx="204" cy="132" r="24" fill="#18181B" stroke="#F97316" stroke-width="3"/>
+  <line x1="204" y1="132" x2="216" y2="118" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="276" cy="132" r="24" fill="#18181B" stroke="#D4D4D8" stroke-width="3"/>
+  <line x1="276" y1="132" x2="276" y2="114" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+  <!-- Window -->
+  <rect x="178" y="236" width="124" height="90" rx="16" fill="#141518" stroke="#71717A" stroke-width="2"/>
+  <rect x="186" y="244" width="108" height="74" rx="10" fill="#F97316" fill-opacity="0.24"/>
+  <rect x="224" y="192" width="32" height="86" rx="12" fill="#18181B" stroke="#A1A1AA" stroke-width="2"/>
+</svg>
