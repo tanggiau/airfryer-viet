@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BrandDTO, fetchServerJson } from "@/lib/api";
 import { CatalogView } from "../page";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 120;
 
 export async function generateMetadata({ params }: { params: Promise<{ brand: string }> }): Promise<Metadata> {
   const { brand } = await params;

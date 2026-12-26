@@ -22,7 +22,7 @@ import { ArticleDTO, BrandDTO, CategoryDTO, ProductCardDTO, fetchServerJson } fr
 import { formatDateTimeVN, formatVND, productTypeLabel } from "@/lib/format";
 import { ProductCard } from "@/components/ProductCard";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 120;
 
 interface HomePayload {
   banners: Array<{

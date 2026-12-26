@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.api.admin import router as admin_router
@@ -43,6 +44,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
@@ -58,6 +60,13 @@ async def security_headers_middleware(request: Request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "SAMEORIGIN"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    if (
+        request.method == "GET"
+        and response.status_code == 200
+        and request.url.path.startswith("/api/v1/public/")
+        and not request.url.path.startswith("/api/v1/public/go/")
+    ):
+        response.headers.setdefault("Cache-Control", "public, s-maxage=120, stale-while-revalidate=600")
     return response
 
 

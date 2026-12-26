@@ -155,10 +155,12 @@ export function getBackendBaseUrl(): string {
   return "";
 }
 
-export async function fetchServerJson<T>(path: string): Promise<T | null> {
+export async function fetchServerJson<T>(path: string, revalidateSeconds = 120): Promise<T | null> {
   const base = getBackendBaseUrl();
   try {
-    const res = await fetch(`${base}${path}`, { cache: "no-store" });
+    const res = await fetch(`${base}${path}`, {
+      next: { revalidate: revalidateSeconds },
+    });
     if (!res.ok) return null;
     return (await res.json()) as T;
   } catch {
