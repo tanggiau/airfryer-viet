@@ -49,6 +49,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={true}
                 className={`rounded-xl px-3 py-2 text-sm font-semibold transition ${
                   active
                     ? "bg-[#FFF7ED] text-[#EA580C]"

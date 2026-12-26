@@ -4,7 +4,7 @@ import { Check, ExternalLink, Scale, XCircle } from "lucide-react";
 import { ProductCardDTO, ProductDetailDTO, fetchServerJson } from "@/lib/api";
 import { formatDateTimeVN, formatVND, productTypeLabel } from "@/lib/format";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: "So Sánh Nồi Chiên Không Dầu Trực Quan (2 – 4 Sản Phẩm)",

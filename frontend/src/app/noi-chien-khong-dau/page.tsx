@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { BrandDTO, CategoryDTO, ProductCardDTO, fetchServerJson } from "@/lib/api";
 import { ProductCard } from "@/components/ProductCard";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: "Danh Mục Nồi Chiên Không Dầu — Lọc Theo Thương Hiệu, Dung Tích & Giá",

@@ -4,7 +4,7 @@ import { Clock } from "lucide-react";
 import { ArticleDTO, fetchServerJson } from "@/lib/api";
 import { articleTypeLabel, formatDateTimeVN } from "@/lib/format";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: "Cẩm Nang, Đánh Giá & Công Thức Nồi Chiên Không Dầu",
